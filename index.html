@@ -1,0 +1,323 @@
+<title>NZ Trek 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one narrow column, three sections (tickets, reminders, day by day schedule) */
+:root{
+  --bg:#fbfaf5; --surface:#f0f4ee; --line:#d4ddd1; --fg:#17271d; --muted:#56685b;
+  --accent:#1d5a37; --accent-soft:#e2ede4; --on-accent:#ffffff; --tbc:#a33a2c;
+  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#16211a; --line:#29392e; --fg:#e8efe9; --muted:#9db0a2;
+  --accent:#8fd0a6; --accent-soft:#1c2e22; --on-accent:#0f1712; --tbc:#f0907f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1712; --surface:#16211a; --line:#29392e; --fg:#e8efe9; --muted:#9db0a2;
+  --accent:#8fd0a6; --accent-soft:#1c2e22; --on-accent:#0f1712; --tbc:#f0907f; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+header h1{margin:0;font-size:1.7rem;letter-spacing:-0.01em;text-wrap:balance}
+header p{margin:4px 0 0;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--accent-soft)}
+.tabs{display:flex;gap:0;margin:16px 0 4px;border-bottom:2px solid var(--line)}
+.tabs button{flex:1 1 0;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;padding:10px 8px;font-weight:700}
+.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabs button:hover{color:var(--accent)}
+section{margin-top:28px}
+h2{font-size:1.15rem;margin:0 0 10px;color:var(--accent);text-wrap:balance}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+form{display:flex;gap:8px;flex-wrap:wrap}
+label.lbl{display:block;font-weight:600;margin-bottom:6px}
+input[type=text]{flex:1 1 220px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+button.ghost{background:transparent;color:var(--accent)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.msg{margin:10px 0 0;color:var(--tbc)}
+.hint{margin:8px 0 0;color:var(--muted);font-size:.88rem}
+.who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.who strong{font-size:1.1rem}
+.ticket{margin-top:14px}
+.ticket h3{margin:0 0 4px;font-size:1rem}
+.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 10px;font-size:.92rem}
+.ticket dt{color:var(--muted)}
+.ticket dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
+.ticket img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+ul.rem{margin:0;padding-left:20px}
+ul.rem li{margin:4px 0}
+.day{border-top:1px solid var(--line);padding:14px 0}
+.day:first-of-type{border-top:0;padding-top:0}
+.dayhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.dayhead h3{margin:0;font-size:1.02rem}
+.dayhead span{color:var(--muted);font-size:.85rem}
+.sleep{margin:2px 0 8px;color:var(--muted);font-size:.88rem}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.items li{display:grid;grid-template-columns:5.6rem 1fr;gap:10px;min-width:0}
+.items .t{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:1px}
+.items .d{min-width:0}
+.items .a{display:block;color:var(--muted);font-size:.86rem}
+.tbc{color:var(--tbc);font-weight:600}
+.key{font-weight:700}
+.faq details{border-top:1px solid var(--line);padding:8px 0}
+.faq details:first-of-type{border-top:0;padding-top:0}
+.faq summary{cursor:pointer;font-weight:700;color:var(--fg)}
+.faq summary::marker{color:var(--accent)}
+.faq details p{margin:6px 0 2px}
+.faq a,#pack .hint a{color:var(--accent);font-weight:600}
+.items .go{display:inline-block;margin-top:2px;font-size:.86rem;font-weight:600;color:var(--accent)}
+.picks{margin-top:14px}
+.picks:first-of-type{margin-top:0}
+.picks h3{margin:0 0 2px;font-size:1.02rem}
+.picks .sub{margin:0 0 8px;color:var(--muted);font-size:.88rem}
+.picks h4{margin:12px 0 4px;font-size:.92rem;color:var(--accent)}
+.picks ul{margin:0;padding-left:18px}
+.picks li{margin:5px 0}
+.picks a{color:var(--accent);font-weight:700}
+.picks .a{display:block;color:var(--muted);font-size:.86rem}
+@media (max-width:420px){.items li{grid-template-columns:4.6rem 1fr}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<div class="wrap">
+<header>
+  <h1>NZ Trek 2026</h1>
+  <p>10 to 19 December. All times are NZ local time.</p>
+  <div class="tabs" role="tablist" aria-label="Pages">
+    <button type="button" role="tab" id="tab-main" aria-controls="view-main" aria-selected="true">Tickets and itinerary</button>
+    <button type="button" role="tab" id="tab-info" aria-controls="view-info" aria-selected="false">FAQs and info</button>
+  </div>
+</header>
+
+<div id="view-main" role="tabpanel" aria-labelledby="tab-main">
+  <nav aria-label="Sections"><a href="#tickets">My tickets</a><a href="#schedule">Schedule</a><a href="#food">Food picks</a></nav>
+
+<section id="tickets" aria-labelledby="h-tix">
+  <h2 id="h-tix">My tickets</h2>
+  <div class="box">
+    <p style="margin:0">Your flight e-ticket and ferry ticket are on the private ticket page Benji shared in the group chat. Open it and type your name.</p>
+  </div>
+</section>
+
+<section id="schedule" aria-labelledby="h-sch">
+  <h2 id="h-sch">Schedule</h2>
+  <div id="days"></div>
+</section>
+
+<section id="food" aria-labelledby="h-food">
+  <h2 id="h-food">Food picks for free time</h2>
+  <p class="hint" style="margin:0 0 10px">Pick for yourself and pay your own way. Hours were checked online in late November; check again before you go.</p>
+  <div class="box">
+
+  <div class="picks" id="food-akl-am">
+    <h3>Fri 11 and Sat 12 Dec: breakfast and coffee in Auckland</h3>
+    <p class="sub">Ferry 9:00am on Friday; bags in the lobby by 9:30am on Saturday.</p>
+    <h4>Hotel buffet</h4>
+    <ul>
+      <li><a href="https://www.marriott.com/en-us/hotels/akljw-jw-marriott-auckland/dining/" target="_blank" rel="noopener">Trivet at JW Marriott</a>: buffet breakfast 6:30 to 10:30am daily. Pay your own way; ask the front desk for the price. The lobby's Forum Bar does barista coffee from 7:00am.</li>
+    </ul>
+    <h4>Coffee and bakeries nearby</h4>
+    <ul>
+      <li><a href="https://savor.co.nz/amano-bakery" target="_blank" rel="noopener">Amano Bakery</a>: sourdough, pastries and tarts. Daily from 7:00am.<span class="a">68 Tyler St, Britomart</span></li>
+      <li><strong>Espresso Workshop</strong>: serious single-origin roaster with pour-over. Fri from 6:30am, Sat from 7:30am.<span class="a">Atrium on Takutai, 11 Britomart Pl</span></li>
+      <li><strong>Receptionist</strong>: tiny hidden cafe on a laneway, known for almond croissants. Fri from 7:00am, Sat from 8:00am.<span class="a">Little High St, 59-67 High St</span></li>
+      <li><strong>Kōkako</strong>: organic roaster, filter coffee and cold brew. Fri from 7:00am, Sat from 8:30am.<span class="a">Level 1, Commercial Bay, 7 Queen St</span></li>
+      <li><strong>Daily Bread</strong>: pastries, bagels and toasties in a heritage building. Fri from 7:00am; Saturday hours not confirmed.<span class="a">13-15 Galway St, Britomart</span></li>
+    </ul>
+  </div>
+
+  <div class="picks" id="food-akl-pm" style="margin-top:22px">
+    <h3>Fri 11 Dec: dinner in Auckland</h3>
+    <p class="sub">Back from Waiheke about 5:30pm. Going off piste after dinner? Ponsonby is really fun for bars.</p>
+    <h4>Cheap eats</h4>
+    <ul>
+      <li><strong>Sumthin Dumplin</strong>: dumplings with a Kiwi twist, walk-in counter. Until 8:30pm.<span class="a">12 O'Connell St, CBD</span></li>
+      <li><strong>Xi'an Food Bar</strong>: hand-pulled noodles, most dishes under $16. Until 10:30pm.<span class="a">11 Anzac Ave, CBD</span></li>
+      <li><strong>Uncle Man's</strong>: homely Malaysian, fresh roti and rendang. Dinner 4:30 to 8:30pm.<span class="a">277 Karangahape Rd</span></li>
+    </ul>
+    <h4>Nice</h4>
+    <ul>
+      <li><a href="https://savor.co.nz/amano" target="_blank" rel="noopener">Amano</a>: handmade pasta in a big Britomart room. Groups of 10 or more take a $95 set menu.<span class="a">68 Tyler St, Britomart</span></li>
+      <li><strong>Kingi</strong>: seafood and raw bar, Michelin Selected. Until about 9:30pm, takes bookings.<span class="a">29 Galway St, Britomart</span></li>
+      <li><strong>Tempero</strong>: Brazilian-rooted Latin food and caipirinhas. From 4:00pm, walk-ins welcome.<span class="a">352 Karangahape Rd</span></li>
+    </ul>
+    <h4>Boujee</h4>
+    <p class="sub"><span class="key">Book these ahead.</span> They fill up, especially for a group.</p>
+    <ul>
+      <li><a href="https://www.giltbrasserie.nz/" target="_blank" rel="noopener">Gilt Brasserie</a>: glamorous European brasserie, big wine list, private rooms. Open late, book ahead.<span class="a">2 Chancery St, CBD</span></li>
+      <li><strong>Onslow</strong>: classic luxe dining, caviar devilled eggs and a salmon trolley. Until 9:00pm, private dining room.<span class="a">9 Princes St, CBD</span></li>
+      <li><strong>Ahi</strong>: contemporary New Zealand food with harbour views, 1 Michelin star. Open until 10:00pm; book ahead.<span class="a">Level 2, Commercial Bay, 7 Queen St, CBD</span></li>
+      <li><strong>Mr Morris</strong>: seasonal cooking from one of Auckland's top kitchens. Dinner 5:30 to 9:30pm, private room up to 20.<span class="a">Corner of Galway and Commerce Sts, Britomart</span></li>
+    </ul>
+  </div>
+
+  <div class="picks" id="food-arrow" style="margin-top:22px">
+    <h3>Thu 17 Dec: dinner in Arrowtown or at Millbrook</h3>
+    <p class="sub">The free Millbrook shuttle runs into Arrowtown on demand; book at reception. 8 or more on one ride is charged, so split up.</p>
+    <h4>Cheap eats</h4>
+    <ul>
+      <li><a href="https://littleaosta.nz/" target="_blank" rel="noopener">Little Aosta</a>: wood-fired pizza and pasta. Daily 5 to 9pm, walk-ins; groups over 8 call ahead.<span class="a">18 Buckingham St, Arrowtown</span></li>
+      <li><a href="https://www.neworleanshotel.co.nz/" target="_blank" rel="noopener">New Orleans Hotel</a>: historic pub, classic Kiwi pub food. Kitchen until 8:00pm.<span class="a">27 Buckingham St, Arrowtown</span></li>
+      <li><strong>Arrow Thai</strong>: well-liked Thai, eat in or takeaway. 4:30 to 8:30pm.<span class="a">27 Ramshaw Lane, Arrowtown</span></li>
+      <li><a href="https://millbrook.co.nz/hole-in-one-cafe" target="_blank" rel="noopener">Hole In One Cafe</a>: relaxed food without leaving Millbrook. Until 10:00pm; book, and call for more than 4.<span class="a">Millbrook Resort</span></li>
+    </ul>
+    <h4>Nice</h4>
+    <ul>
+      <li><a href="https://www.postmasters.co.nz/" target="_blank" rel="noopener">Postmasters</a>: gastropub in the old post office, local produce. Open late Thursday, book online.<span class="a">54 Buckingham St, Arrowtown</span></li>
+      <li><a href="https://bendixstables.com/drinks/" target="_blank" rel="noopener">Bendix Stables</a>: 1873 stone stables with a beer garden. Kitchen until 9:00pm, takes bookings.<span class="a">28 Buckingham St, Arrowtown</span></li>
+      <li><strong>The Fork and Tap</strong>: heritage alehouse, big outdoor area, 19 local beers on tap. Good for a loud group.<span class="a">51 Buckingham St, Arrowtown</span></li>
+      <li><strong>La Rumbla</strong>: small Spanish tapas and wine bar, best for 4 to 6. From 5:00pm, booking recommended.<span class="a">54 Buckingham St, behind the Post Office</span></li>
+    </ul>
+    <h4>Boujee</h4>
+    <p class="sub"><span class="key">Book these ahead.</span> They fill up, especially for a group.</p>
+    <ul>
+      <li><a href="https://aosta.nz/" target="_blank" rel="noopener">Aosta</a>: the special-occasion Italian in town, Michelin Bib Gourmand. Book by phone or text, 8 or more take a set menu. One listing says it's shut on Thursdays, so confirm first.<span class="a">18 Buckingham St, Arrowtown</span></li>
+      <li><a href="https://millbrook.co.nz/dining/kobe/" target="_blank" rel="noopener">Kobe at Millbrook</a>: Japanese sharing plates and teppan grill with valley views, no ride needed. From 5:00pm; 8 or more take the set menu.<span class="a">Millbrook Resort</span></li>
+    </ul>
+  </div>
+
+  </div>
+</section>
+</div>
+
+<div id="view-info" role="tabpanel" aria-labelledby="tab-info" hidden>
+  <nav aria-label="Info sections"><a href="#reminders">FAQs</a><a href="#know">Know before you go</a><a href="#pack">Packing</a></nav>
+
+<section id="reminders" aria-labelledby="h-rem">
+  <h2 id="h-rem">FAQs</h2>
+  <div class="box faq">
+    <details><summary>What do I need for the flight on Sat 12 Dec?</summary><p>Photo ID. The coach leaves the JW Marriott lobby at 9:30am, and Air NZ bag drop closes at 11:05am. Your ticket is under My tickets.</p></details>
+    <details><summary>Do I book my own flights?</summary><p>Yes, your flight into Auckland (we meet on 10 Dec) and your flight home after the trip. Add both to the Trip Info sheet if you haven't yet.</p></details>
+    <details><summary>How do I get to the airport on Sat 19 Dec?</summary><p>Millbrook runs coaches to Queenstown Airport. Say whether you need one on the Trip Info sheet. Check out of Millbrook by 11:00am.</p></details>
+    <details><summary>Which meals do I pay for?</summary><p>Everything on 9 and 19 Dec, breakfast on 11 and 12 Dec, and dinner on 11 and 17 Dec. Food picks has ideas for each of these.</p></details>
+    <details><summary>Do I need travel insurance?</summary><p>Yes, and it needs to cover the Milford Track.</p></details>
+    <details><summary>How does the ferry ticket work?</summary><p>It's a return. Show the QR code to the crew on the 9:40am sailing and keep it for the 4:50pm sailing back.</p></details>
+    <details><summary>What do I pack for the Milford Track?</summary><p>See the <a href="#pack">Milford Track packing list</a>. The briefing at 2:45pm on 12 Dec goes through it too.</p></details>
+    <details><summary>What happens to my big bag during the track?</summary><p>It stays at Peppers Beacon, with free storage from 13 to 17 Dec. Take only what you need on the track.</p></details>
+    <details><summary>How do I get around from Millbrook?</summary><p>The free Millbrook shuttle runs into Arrowtown on demand and to Queenstown on a timetable. Book seats at the reception transport desk. A group of 8 or more counts as a private transfer and is charged, so split up.</p></details>
+    <details><summary>What's on for the free day, Fri 18 Dec?</summary><p>Your pick, at your own cost: Skyline gondola and luge, Shotover Jet, golf at Millbrook, biking the wineries or a slow day in Arrowtown are the popular ones. The 18 Dec Options tab on the Trip Info sheet has rough prices. Be back for the 6:00pm Ayrburn dinner.</p></details>
+    <details><summary>Do I need to book the fancy dinners?</summary><p>Yes, book the boujee picks for 11 and 17 Dec ahead. See Food picks.</p></details>
+  </div>
+</section>
+
+<section id="know" aria-labelledby="h-know">
+  <h2 id="h-know">Important things to know</h2>
+  <div class="box">
+  <ul class="rem">
+    <li><span class="key">NZeTA and visitor levy:</span> unless you're Australian or a NZ resident, get your NZeTA (about NZ$17 in the app) and pay the NZ$100 visitor levy before you fly. Travellers who need a full visa apply for a visitor visa instead.</li>
+    <li><span class="key">Declare your boots:</span> New Zealand is strict on biosecurity. Declare hiking boots and outdoor gear on your arrival card. Scrub them clean and dry first, or they can be held, cleaned or taken.</li>
+    <li><span class="key">Money:</span> everything is in NZ dollars. Cards work almost everywhere, and there are ATMs in towns and airports.</li>
+    <li><span class="key">Tipping:</span> not expected anywhere. Rounding up for great service is a nice touch.</li>
+    <li><span class="key">Weather:</span> summer days are usually low to mid 20s °C, but it turns fast in the mountains. Bring layers and a proper rain jacket, and no cotton on the track.</li>
+    <li><span class="key">Sun and bugs:</span> bring SPF 50, lip balm with SPF and insect repellent.</li>
+    <li><span class="key">On the track:</span> stay on the trail, carry out all your rubbish and never feed the wildlife.</li>
+  </ul>
+  </div>
+</section>
+
+<section id="pack" aria-labelledby="h-pack">
+  <h2 id="h-pack">Milford Track packing list</h2>
+  <p class="hint" style="margin:0 0 10px">From the <a href="https://www.ultimatehikes.co.nz/_cf/h/cdn.prod.website-files.com/67f69f51466ccf3c084865e2/6a6065c15eb66f30e06241eb_Ultimate%20Hikes%20Equipment%20checklist.pdf" target="_blank" rel="noopener">Ultimate Hikes equipment checklist</a>. Everything goes in a 40L pack, so pack light. Wool, polypropylene or fleece only: no cotton, denim, silk or lycra.</p>
+  <div class="box picks">
+    <h4 style="margin-top:0">Ultimate Hikes gives you</h4>
+    <ul>
+      <li>40L backpack and liner, plus a hooded waterproof raincoat, to collect from them</li>
+      <li>Sleep sheets in the lodges, and body wash, shampoo and conditioner</li>
+    </ul>
+    <h4>For walking</h4>
+    <ul>
+      <li>Broken-in walking boots or sturdy hiking shoes</li>
+      <li>Thermal base layer, top and bottom</li>
+      <li>Fleece or merino jacket, plus a long-sleeved wool or polypro top</li>
+      <li>Wool or polypro T-shirt</li>
+      <li>Shorts or walking trousers (not jeans or leggings)</li>
+      <li>Sun hat and a warm beanie, and warm gloves</li>
+      <li>Three pairs of merino or thermal hiking socks</li>
+      <li>Sunscreen and insect repellent</li>
+      <li>1L water bottle or bladder (refill from streams on the way)</li>
+      <li>Reusable lunchbox or container</li>
+    </ul>
+    <h4>For the lodges</h4>
+    <ul>
+      <li>A shirt or long-sleeved top, a jersey and light trousers</li>
+      <li>Light hard-soled shoes like slides or jandals</li>
+      <li>Nightwear, change of underwear and toiletries</li>
+    </ul>
+    <h4>Worth bringing</h4>
+    <ul>
+      <li>Walking poles, highly recommended (hire a pair for NZ$25 from Ultimate Hikes)</li>
+      <li>Waterproof over-trousers and gaiters</li>
+      <li>Swimwear and a light towel</li>
+      <li>Spare laces and zip-lock bags for electronics</li>
+      <li>A card for Te Anau and the bar bill at the end</li>
+      <li>Blister kit (second skin, strapping tape), lip balm, electrolytes and your own medication</li>
+    </ul>
+  </div>
+</section>
+</div>
+
+</div>
+
+<script>
+
+const DAYS = [
+ {d:"Thu 10 Dec",n:"Day 1",t:"Auckland",s:"JW Marriott Auckland, 22-26 Albert St, Auckland 1010",i:[
+  ["All day","Arrive and make your own way to JW Marriott Auckland. Check-in from 2:00pm.","22-26 Albert St, Auckland 1010"],
+  ["From 6:00pm","Dinner at Benji's house. Come from 6pm.","8 Puna St, Orakei, Auckland 1071"]]},
+ {d:"Fri 11 Dec",n:"Day 2",t:"Waiheke",s:"JW Marriott Auckland",i:[
+  ["Morning","Breakfast, own time: hotel buffet or a coffee spot nearby.","","food-akl-am"],
+  ["9:00am","Be at the ferry, 5 min walk from the hotel. Have your ferry ticket ready.","Auckland Downtown Ferry Terminal, Quay St, piers 11 and 12"],
+  ["9:40am","Fullers ferry to Waiheke. Boarding closes 20 min before departure (9:20am), so be there by 9:00am."],
+  ["Day","Wine day with Ananda Tours. Two vans meet us off the ferry. Tastings, lunch at Heke, then Oneroa Village and the beach.","Matiatia Ferry Terminal, 1 Oceanview Rd, Waiheke Island"],
+  ["4:50pm","Fullers ferry back to Auckland (same return ticket). Back about 5:30pm."],
+  ["Evening","Free. Dinner on your own. Want to go off piste after? Ponsonby is really fun for bars.","","food-akl-pm"]]},
+ {d:"Sat 12 Dec",n:"Day 3",t:"Fly to Queenstown",s:"Peppers Beacon, 34 Lake Esplanade, Queenstown 9300",i:[
+  ["Morning","Breakfast, pack and check out of JW Marriott before the 9:30am coach.","","food-akl-am"],
+  ["9:30am","Bags packed and in the JW Marriott lobby. Coach to Auckland Airport, domestic terminal."],
+  ["11:05am","Air NZ check-in and bag drop close. Bring photo ID."],
+  ["11:35am","Flight NZ619 to Queenstown. Lands 1:30pm."],
+  ["2:00pm","Coach to Peppers Beacon. Drop bags and go straight to the briefing.","34 Lake Esplanade, Queenstown"],
+  ["2:45pm","Milford Track briefing.","Ultimate Hikes Centre, Station Building, 9 Duke St, Queenstown","pack"],
+  ["Afternoon","Check in at Peppers Beacon after the briefing. Free time."],
+  ["4:40pm","Be at Steamer Wharf, in front of the TSS Earnslaw. Boarding passes close 4:55pm.","Steamer Wharf, 88 Beach St, Queenstown"],
+  ["5:00pm","TSS Earnslaw cruise and Walter Peak BBQ dinner. Back about 9:00pm."]]},
+ {d:"Sun 13 Dec",n:"Day 4",t:"Milford Track, day 1",s:"Milford Track lodge",i:[
+  ["7:30am","Fergbaker breakfast pickup.","Fergbaker, Shotover St, Queenstown"],
+  ["Morning","Check out of Peppers before the 9:15am meet. Leave spare luggage there and take only what you need on the track."],
+  ["9:15am","Meet at the Ultimate Hikes Centre, packed for the track.","Station Building, 9 Duke St, Queenstown"],
+  ["Day","Milford Track day 1 with Ultimate Hikes. The guides set the timings."]]},
+ {d:"Mon 14 Dec",n:"Day 5",t:"Milford Track, day 2",s:"Milford Track lodge",i:[["All day","On the track. The guides set the timings."]]},
+ {d:"Tue 15 Dec",n:"Day 6",t:"Milford Track, day 3",s:"Milford Track lodge",i:[["All day","On the track. The guides set the timings."]]},
+ {d:"Wed 16 Dec",n:"Day 7",t:"Milford Track, day 4",s:"Milford Track lodge",i:[["All day","On the track. The guides set the timings."]]},
+ {d:"Thu 17 Dec",n:"Day 8",t:"Milford Track, last day",s:"Millbrook Resort, 1124 Malaghans Rd, Arrowtown",i:[
+  ["Day","Last day on the track. Back at the Station Building, 9 Duke St, about 4:00pm."],
+  ["4:00pm","Coach to Millbrook Resort, about 45 min.","1124 Malaghans Rd, Arrowtown"],
+  ["4:45pm","Check in at Millbrook. Free evening. The free Millbrook shuttle runs into Arrowtown on demand; book seats at the reception transport desk. Dinner on your own.","","food-arrow"]]},
+ {d:"Fri 18 Dec",n:"Day 9",t:"Arrowtown",s:"Millbrook Resort, Arrowtown",i:[
+  ["8:00am","Group breakfast in the Clubhouse at Millbrook, until 10:00am."],
+  ["Day","Free day. Golf or bikes through the Millbrook concierge, or take the free shuttle into Arrowtown (on demand, book at reception)."],
+  ["6:00pm","Ayrburn dinner at The Bakehouse. Set menu; order drinks by QR code.","1 Ayr Ave, Arrowtown"],
+  ["After 8pm","The Bakehouse closes; move on to Burr Bar or the Manure Room."]]},
+ {d:"Sat 19 Dec",n:"Day 10",t:"Departures",s:"",i:[
+  ["Morning","Breakfast in the Clubhouse, 7:00 to 10:30am, at your own cost ($39 walk-in rate). Check out of Millbrook by 11:00am."],
+  ["Day","Millbrook runs coaches to the airport. Own meals today."]]}
+];
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function tbc(s){return esc(s).replace(/TBC/g,'<span class="tbc">TBC</span>')}
+document.getElementById('days').innerHTML = DAYS.map(x=>`<div class="day"><div class="dayhead"><h3>${esc(x.d)}: ${esc(x.t)}</h3><span>${x.n}</span></div>${x.s?`<p class="sleep">Sleeping at ${esc(x.s)}</p>`:'<p class="sleep">Home</p>'}<ul class="items">${x.i.map(it=>`<li><span class="t">${esc(it[0])}</span><span class="d">${tbc(it[1])}${it[2]?`<span class="a">${esc(it[2])}</span>`:''}${it[3]?`<a class="go" href="#${it[3]}">${it[3]==='pack'?'See packing list':'See food picks'}</a>`:''}</span></li>`).join('')}</ul></div>`).join('');
+
+const $ = id => document.getElementById(id);
+function showView(v){
+  const isInfo = v==='info';
+  $('view-main').hidden = isInfo; $('view-info').hidden = !isInfo;
+  $('tab-main').setAttribute('aria-selected', String(!isInfo));
+  $('tab-info').setAttribute('aria-selected', String(isInfo));
+}
+$('tab-main').addEventListener('click', ()=>{showView('main'); window.scrollTo(0,0);});
+$('tab-info').addEventListener('click', ()=>{showView('info'); window.scrollTo(0,0);});
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const t = document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
+  e.preventDefault();
+  showView(t.closest('#view-info') ? 'info' : 'main');
+  t.scrollIntoView({block:'start'});
+});
+</script>
