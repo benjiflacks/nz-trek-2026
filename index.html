@@ -1,110 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NZ Trek 2026</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: one narrow column, three sections (tickets, reminders, day by day schedule) */
 :root{
-  --bg:#fbfaf5; --surface:#f0f4ee; --line:#d4ddd1; --fg:#17271d; --muted:#56685b;
-  --accent:#1d5a37; --accent-soft:#e2ede4; --on-accent:#ffffff; --tbc:#a33a2c;
-  --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+  --ivory:#f7f4ee; --paper:#fffdf9; --ink:#1c2420; --muted:#6b726c; --line:#e3ddd1;
+  --fiord:#1f3a33; --fiord-soft:#e9efe9;
+  --serif:"Cormorant Garamond", Garamond, "Times New Roman", serif;
+  --sans:"Montserrat", "Helvetica Neue", Arial, sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1712; --surface:#16211a; --line:#29392e; --fg:#e8efe9; --muted:#9db0a2;
-  --accent:#8fd0a6; --accent-soft:#1c2e22; --on-accent:#0f1712; --tbc:#f0907f; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0f1712; --surface:#16211a; --line:#29392e; --fg:#e8efe9; --muted:#9db0a2;
-  --accent:#8fd0a6; --accent-soft:#1c2e22; --on-accent:#0f1712; --tbc:#f0907f; color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
-header h1{margin:0;font-size:1.7rem;letter-spacing:-0.01em;text-wrap:balance}
-header p{margin:4px 0 0;color:var(--muted)}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
-nav a{color:var(--accent);text-decoration:none;font-weight:600;font-size:.9rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
-nav a:hover,nav a:focus-visible{background:var(--accent-soft)}
-.tabs{display:flex;gap:0;margin:16px 0 4px;border-bottom:2px solid var(--line)}
-.tabs button{flex:1 1 0;background:transparent;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-2px;padding:10px 8px;font-weight:700}
-.tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
-.tabs button:hover{color:var(--accent)}
-section{margin-top:28px}
-h2{font-size:1.15rem;margin:0 0 10px;color:var(--accent);text-wrap:balance}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
-form{display:flex;gap:8px;flex-wrap:wrap}
-label.lbl{display:block;font-weight:600;margin-bottom:6px}
-input[type=text]{flex:1 1 220px;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
-button{font:inherit;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
-button.ghost{background:transparent;color:var(--accent)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.msg{margin:10px 0 0;color:var(--tbc)}
-.hint{margin:8px 0 0;color:var(--muted);font-size:.88rem}
-.who{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.who strong{font-size:1.1rem}
-.ticket{margin-top:14px}
-.ticket h3{margin:0 0 4px;font-size:1rem}
-.ticket dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 10px;font-size:.92rem}
-.ticket dt{color:var(--muted)}
-.ticket dd{margin:0;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere}
-.ticket img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
-ul.rem{margin:0;padding-left:20px}
-ul.rem li{margin:4px 0}
-.day{border-top:1px solid var(--line);padding:14px 0}
-.day:first-of-type{border-top:0;padding-top:0}
-.dayhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
-.dayhead h3{margin:0;font-size:1.02rem}
-.dayhead span{color:var(--muted);font-size:.85rem}
-.sleep{margin:2px 0 8px;color:var(--muted);font-size:.88rem}
-.items{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-.items li{display:grid;grid-template-columns:5.6rem 1fr;gap:10px;min-width:0}
-.items .t{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;font-size:.9rem;padding-top:1px}
-.items .d{min-width:0}
-.items .a{display:block;color:var(--muted);font-size:.86rem}
-.tbc{color:var(--tbc);font-weight:600}
-.key{font-weight:700}
-.faq details{border-top:1px solid var(--line);padding:8px 0}
-.faq details:first-of-type{border-top:0;padding-top:0}
-.faq summary{cursor:pointer;font-weight:700;color:var(--fg)}
-.faq summary::marker{color:var(--accent)}
-.faq details p{margin:6px 0 2px}
-.faq a,#pack .hint a{color:var(--accent);font-weight:600}
-.items .go{display:inline-block;margin-top:2px;font-size:.86rem;font-weight:600;color:var(--accent)}
-.picks{margin-top:14px}
-.picks:first-of-type{margin-top:0}
-.picks h3{margin:0 0 2px;font-size:1.02rem}
-.picks .sub{margin:0 0 8px;color:var(--muted);font-size:.88rem}
-.picks h4{margin:12px 0 4px;font-size:.92rem;color:var(--accent)}
-.picks ul{margin:0;padding-left:18px}
-.picks li{margin:5px 0}
-.picks a{color:var(--accent);font-weight:700}
-.picks .a{display:block;color:var(--muted);font-size:.86rem}
-@media (max-width:420px){.items li{grid-template-columns:4.6rem 1fr}}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+.eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--fiord)}
+
+/* Hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;color:#fff;background:#1c2420 url("images/hero.jpg") center 40%/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.15) 55%,rgba(0,0,0,.6) 100%)}
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1100px;margin:0 auto;padding:0 24px 72px}
+.hero .eyebrow{color:#fff;opacity:.9}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;margin:14px 0 18px;letter-spacing:-.01em}
+.hero p{margin:0;font-size:1rem;letter-spacing:.04em;max-width:34rem;opacity:.95}
+.brand{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:0 auto;padding:22px 24px;color:#fff}
+.brand span{font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em}
+.brand small{font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;opacity:.9}
+
+/* Sticky nav */
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;overflow-x:auto;scrollbar-width:none}
+.bar-inner::-webkit-scrollbar{display:none}
+.tabs{display:flex;gap:28px}
+.tabs button{background:none;border:0;padding:18px 0;font:500 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:1px solid transparent;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}
+.sub-nav{display:flex;gap:22px;margin-left:auto}
+.sub-nav a{text-decoration:none;font-size:.78rem;color:var(--muted);white-space:nowrap}
+.sub-nav a:hover{color:var(--ink)}
+.sub-nav[hidden]{display:none}
+
+/* Layout */
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+section{padding:88px 0 0;scroll-margin-top:60px}
+.sec-head{max-width:640px;margin:0 0 40px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.05;margin:10px 0 14px;color:var(--ink)}
+.lede{color:var(--muted);margin:0;font-size:1rem}
+.box{background:var(--paper);border:1px solid var(--line);padding:32px}
+:focus-visible{outline:2px solid var(--fiord);outline-offset:3px}
+
+/* Tickets */
+.tickets-card{display:grid;grid-template-columns:1fr;gap:6px;background:var(--fiord);color:#fff;padding:40px;border:0}
+.tickets-card p{margin:0;font-family:var(--serif);font-size:1.6rem;line-height:1.3;max-width:40rem}
+.tickets-card .eyebrow{color:#fff;opacity:.75}
+
+/* Itinerary */
+.day{display:grid;grid-template-columns:150px 1fr;gap:32px;padding:44px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day-no{font-family:var(--serif);font-size:4rem;line-height:.85;color:var(--fiord);font-weight:500}
+.day-date{margin-top:10px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.day h3{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1;margin:0 0 6px}
+.sleep{margin:0 0 20px;font-size:.82rem;color:var(--muted)}
+.sleep::before{content:"Stay  ";letter-spacing:.24em;text-transform:uppercase;font-size:.66rem;color:var(--fiord);font-weight:600;white-space:pre}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:12px 0;border-top:1px solid var(--line)}
+.items li:first-child{border-top:0}
+.items .t{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--fiord);font-weight:600;padding-top:3px}
+.items .a{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.items .go{display:inline-block;margin-top:6px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--fiord);text-decoration:none;border-bottom:1px solid currentColor;font-weight:600}
+.photo{margin:24px calc(50% - 50vw) 0;position:relative;height:62vh;min-height:320px;max-height:640px;background:#1c2420 center/cover no-repeat}
+.photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 24px;max-width:1100px;margin:0 auto;color:#fff;font-family:var(--serif);font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.05;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5) 100%)}
+.photo figcaption{z-index:1}
+.photo figcaption small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px;text-shadow:none}
+
+/* Food */
+.picks{padding:44px 0;border-top:1px solid var(--line)}
+.picks:first-of-type{border-top:0;padding-top:0}
+.picks h3{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1;margin:0 0 6px}
+.picks .sub{margin:0 0 24px;color:var(--muted);font-size:.9rem}
+.picks h4{margin:28px 0 10px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--fiord);font-weight:600}
+.picks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.picks li{background:var(--paper);padding:20px 22px;font-size:.9rem}
+.picks li a,.picks li strong{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600;color:var(--ink);text-decoration:none;margin-bottom:4px;line-height:1.2}
+.picks li a::after{content:" \2197";font-size:.8rem;color:var(--fiord)}
+.picks .a{display:block;color:var(--muted);font-size:.8rem;margin-top:8px}
+.picks .sub .key{color:var(--ink);font-weight:600}
+#food .box{background:none;border:0;padding:0}
+.hint{color:var(--muted);font-size:.88rem}
+
+/* FAQ */
+.faq{padding:0 32px}
+.faq details{border-top:1px solid var(--line);padding:20px 0}
+.faq details:first-of-type{border-top:0}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--serif);font-size:1.4rem;font-weight:500;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--sans);font-weight:300;color:var(--fiord);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:10px 0 0;color:var(--ink);max-width:46rem}
+.faq a,.hint a{color:var(--fiord);font-weight:600}
+ul.rem{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:28px 40px}
+ul.rem li{font-size:.92rem}
+ul.rem .key{display:block;font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-bottom:4px}
+#pack .picks{border:0;padding:0}
+#pack .picks h4:first-child{margin-top:0}
+#pack .picks ul{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+#pack .picks li{font-size:.88rem}
+
+/* Footer */
+footer{margin-top:110px;background:var(--fiord);color:#e9efe9}
+.foot{max-width:1100px;margin:0 auto;padding:56px 24px 40px}
+.foot .big{font-family:var(--serif);font-size:2.2rem;margin:0 0 6px;color:#fff}
+.foot p{margin:0 0 6px;font-size:.85rem}
+.credits{margin-top:30px;font-size:.72rem;opacity:.75;line-height:1.6}
+.credits a{color:inherit}
+
+@media (max-width:720px){
+  .day{grid-template-columns:1fr;gap:12px;padding:36px 0}
+  .day-no{font-size:3rem}
+  .items li{grid-template-columns:86px 1fr;gap:14px}
+  .box,.tickets-card{padding:26px}
+  .faq{padding:0 22px}
+  .sub-nav{display:none}
+  section{padding-top:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
-<div class="wrap">
-<header>
-  <h1>NZ Trek 2026</h1>
-  <p>10 to 19 December. All times are NZ local time.</p>
-  <div class="tabs" role="tablist" aria-label="Pages">
-    <button type="button" role="tab" id="tab-main" aria-controls="view-main" aria-selected="true">Tickets and itinerary</button>
-    <button type="button" role="tab" id="tab-info" aria-controls="view-info" aria-selected="false">FAQs and info</button>
+</head>
+<body>
+<header class="hero">
+  <div class="brand"><span>NZ Trek</span><small>Wharton 2026</small></div>
+  <div class="hero-inner">
+    <div class="eyebrow">10 to 19 December 2026</div>
+    <h1>Aotearoa<br>New Zealand</h1>
+    <p>Auckland, Waiheke, Queenstown, the Milford Track and Arrowtown. Ten days, forty of us. All times are NZ local time.</p>
   </div>
 </header>
-
+<div class="bar"><div class="bar-inner">
+  <div class="tabs" role="tablist" aria-label="Pages">
+    <button type="button" role="tab" id="tab-main" aria-controls="view-main" aria-selected="true">Itinerary</button>
+    <button type="button" role="tab" id="tab-info" aria-controls="view-info" aria-selected="false">FAQs and info</button>
+  </div>
+  <nav class="sub-nav" id="nav-main" aria-label="Sections"><a href="#tickets">Tickets</a><a href="#schedule">Day by day</a><a href="#food">Where to eat</a></nav>
+  <nav class="sub-nav" id="nav-info" aria-label="Info sections" hidden><a href="#reminders">FAQs</a><a href="#know">Before you go</a><a href="#pack">Packing</a></nav>
+</div></div>
+<div class="wrap">
 <div id="view-main" role="tabpanel" aria-labelledby="tab-main">
-  <nav aria-label="Sections"><a href="#tickets">My tickets</a><a href="#schedule">Schedule</a><a href="#food">Food picks</a></nav>
 
 <section id="tickets" aria-labelledby="h-tix">
-  <h2 id="h-tix">My tickets</h2>
-  <div class="box">
-    <p style="margin:0">Your flight e-ticket and ferry ticket are on the private ticket page Benji shared in the group chat. Open it and type your name.</p>
+  <div class="sec-head"><div class="eyebrow">Your tickets</div><h2 id="h-tix">Flights and ferry</h2></div>
+  <div class="box tickets-card">
+    <div class="eyebrow">Private ticket page</div>
+    <p>Your flight e-ticket and ferry ticket are on the private ticket page Benji shared in the group chat. Open it and type your name.</p>
   </div>
 </section>
 
 <section id="schedule" aria-labelledby="h-sch">
-  <h2 id="h-sch">Schedule</h2>
+  <div class="sec-head"><div class="eyebrow">The journey</div><h2 id="h-sch">Day by day</h2></div>
   <div id="days"></div>
 </section>
 
 <section id="food" aria-labelledby="h-food">
-  <h2 id="h-food">Food picks for free time</h2>
-  <p class="hint" style="margin:0 0 10px">Pick for yourself and pay your own way. Hours were checked online in late November; check again before you go.</p>
+  <div class="sec-head"><div class="eyebrow">Free evenings</div><h2 id="h-food">Where to eat</h2></div>
+  <p class="lede" style="margin:-24px 0 40px">Pick for yourself and pay your own way. Hours were checked online in late November; check again before you go.</p>
   <div class="box">
 
   <div class="picks" id="food-akl-am">
@@ -179,10 +243,9 @@ ul.rem li{margin:4px 0}
 </div>
 
 <div id="view-info" role="tabpanel" aria-labelledby="tab-info" hidden>
-  <nav aria-label="Info sections"><a href="#reminders">FAQs</a><a href="#know">Know before you go</a><a href="#pack">Packing</a></nav>
 
 <section id="reminders" aria-labelledby="h-rem">
-  <h2 id="h-rem">FAQs</h2>
+  <div class="sec-head"><div class="eyebrow">Good to know</div><h2 id="h-rem">Questions, answered</h2></div>
   <div class="box faq">
     <details><summary>What do I need for the flight on Sat 12 Dec?</summary><p>Photo ID. The coach leaves the JW Marriott lobby at 9:30am, and Air NZ bag drop closes at 11:05am. Your ticket is under My tickets.</p></details>
     <details><summary>Do I book my own flights?</summary><p>Yes, your flight into Auckland (we meet on 10 Dec) and your flight home after the trip. Add both to the Trip Info sheet if you haven't yet.</p></details>
@@ -199,7 +262,7 @@ ul.rem li{margin:4px 0}
 </section>
 
 <section id="know" aria-labelledby="h-know">
-  <h2 id="h-know">Important things to know</h2>
+  <div class="sec-head"><div class="eyebrow">Before you go</div><h2 id="h-know">Important things to know</h2></div>
   <div class="box">
   <ul class="rem">
     <li><span class="key">NZeTA and visitor levy:</span> unless you're Australian or a NZ resident, get your NZeTA (about NZ$17 in the app) and pay the NZ$100 visitor levy before you fly. Travellers who need a full visa apply for a visitor visa instead.</li>
@@ -214,8 +277,8 @@ ul.rem li{margin:4px 0}
 </section>
 
 <section id="pack" aria-labelledby="h-pack">
-  <h2 id="h-pack">Milford Track packing list</h2>
-  <p class="hint" style="margin:0 0 10px">From the <a href="https://www.ultimatehikes.co.nz/_cf/h/cdn.prod.website-files.com/67f69f51466ccf3c084865e2/6a6065c15eb66f30e06241eb_Ultimate%20Hikes%20Equipment%20checklist.pdf" target="_blank" rel="noopener">Ultimate Hikes equipment checklist</a>. Everything goes in a 40L pack, so pack light. Wool, polypropylene or fleece only: no cotton, denim, silk or lycra.</p>
+  <div class="sec-head"><div class="eyebrow">Milford Track</div><h2 id="h-pack">What to pack</h2></div>
+  <p class="hint" style="margin:-24px 0 32px">From the <a href="https://www.ultimatehikes.co.nz/_cf/h/cdn.prod.website-files.com/67f69f51466ccf3c084865e2/6a6065c15eb66f30e06241eb_Ultimate%20Hikes%20Equipment%20checklist.pdf" target="_blank" rel="noopener">Ultimate Hikes equipment checklist</a>. Everything goes in a 40L pack, so pack light. Wool, polypropylene or fleece only: no cotton, denim, silk or lycra.</p>
   <div class="box picks">
     <h4 style="margin-top:0">Ultimate Hikes gives you</h4>
     <ul>
@@ -255,6 +318,12 @@ ul.rem li{margin:4px 0}
 </div>
 
 </div>
+
+<footer><div class="foot">
+  <p class="big">Ka kite anō</p>
+  <p>See you in Auckland on Thursday 10 December.</p>
+  <p class="credits">Photos from Wikimedia Commons: Milford Sound by <a href="https://commons.wikimedia.org/wiki/File:Milford_Sound_Mitre_Peak.JPG">MurielBendel</a> (CC BY-SA 4.0); Auckland by <a href="https://commons.wikimedia.org/wiki/File:Auckland_CBD_skyline_from_Waitemata_Harbour_entrance.jpg">Pseudopanax</a> (public domain); Waiheke by <a href="https://commons.wikimedia.org/wiki/File:Auckland_vineyards_on_Waiheke.jpg">Lim Ashley</a> (CC BY 2.0); Queenstown by <a href="https://commons.wikimedia.org/wiki/File:Lake_Wakatipu_from_Queenstown_gondola.jpg">Avenue</a> (CC BY-SA 3.0); Mackinnon Pass by <a href="https://commons.wikimedia.org/wiki/File:Milford_Track_Mackinnon_Pass.jpg">AlasdairW</a> (CC BY-SA 3.0); Arrowtown by <a href="https://commons.wikimedia.org/wiki/File:Buckingham_Street_Historic_Area.jpg">Sgroey</a> (CC BY-SA 4.0).</p>
+</div></footer>
 
 <script>
 
@@ -300,9 +369,10 @@ const DAYS = [
   ["Morning","Breakfast in the Clubhouse, 7:00 to 10:30am, at your own cost ($39 walk-in rate). Check out of Millbrook by 11:00am."],
   ["Day","Millbrook runs coaches to the airport. Own meals today."]]}
 ];
+const PH={"1": ["images/auckland.jpg", "Day 1", "Auckland"], "2": ["images/waiheke.jpg", "Day 2", "Waiheke Island"], "3": ["images/queenstown.jpg", "Day 3", "Queenstown"], "4": ["images/track.jpg", "Days 4 to 8", "The Milford Track"], "8": ["images/arrowtown.jpg", "Days 8 to 10", "Arrowtown"]};
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function tbc(s){return esc(s).replace(/TBC/g,'<span class="tbc">TBC</span>')}
-document.getElementById('days').innerHTML = DAYS.map(x=>`<div class="day"><div class="dayhead"><h3>${esc(x.d)}: ${esc(x.t)}</h3><span>${x.n}</span></div>${x.s?`<p class="sleep">Sleeping at ${esc(x.s)}</p>`:'<p class="sleep">Home</p>'}<ul class="items">${x.i.map(it=>`<li><span class="t">${esc(it[0])}</span><span class="d">${tbc(it[1])}${it[2]?`<span class="a">${esc(it[2])}</span>`:''}${it[3]?`<a class="go" href="#${it[3]}">${it[3]==='pack'?'See packing list':'See food picks'}</a>`:''}</span></li>`).join('')}</ul></div>`).join('');
+document.getElementById('days').innerHTML = DAYS.map((x,i)=>{const p=PH[i+1];return (p?`<figure class="photo" style="background-image:url('${p[0]}')" role="img" aria-label="${esc(p[2])}"><figcaption><small>${esc(p[1])}</small>${esc(p[2])}</figcaption></figure>`:'')+`<div class="day"><div><div class="day-no">${String(i+1).padStart(2,'0')}</div><div class="day-date">${esc(x.d)}</div></div><div><h3>${esc(x.t)}</h3>${x.s?`<p class="sleep">${esc(x.s)}</p>`:'<p class="sleep">Home</p>'}<ul class="items">${x.i.map(it=>`<li><span class="t">${esc(it[0])}</span><span class="d">${tbc(it[1])}${it[2]?`<span class="a">${esc(it[2])}</span>`:''}${it[3]?`<br><a class="go" href="#${it[3]}">${it[3]==='pack'?'Packing list':'Where to eat'}</a>`:''}</span></li>`).join('')}</ul></div></div>`}).join('');
 
 const $ = id => document.getElementById(id);
 function showView(v){
@@ -310,9 +380,10 @@ function showView(v){
   $('view-main').hidden = isInfo; $('view-info').hidden = !isInfo;
   $('tab-main').setAttribute('aria-selected', String(!isInfo));
   $('tab-info').setAttribute('aria-selected', String(isInfo));
+  $('nav-main').hidden = isInfo; $('nav-info').hidden = !isInfo;
 }
-$('tab-main').addEventListener('click', ()=>{showView('main'); window.scrollTo(0,0);});
-$('tab-info').addEventListener('click', ()=>{showView('info'); window.scrollTo(0,0);});
+$('tab-main').addEventListener('click', ()=>{showView('main'); document.querySelector('.bar').scrollIntoView();});
+$('tab-info').addEventListener('click', ()=>{showView('info'); document.querySelector('.bar').scrollIntoView();});
 document.addEventListener('click', e=>{
   const a = e.target.closest('a[href^="#"]'); if(!a) return;
   const t = document.getElementById(a.getAttribute('href').slice(1)); if(!t) return;
@@ -321,3 +392,5 @@ document.addEventListener('click', e=>{
   t.scrollIntoView({block:'start'});
 });
 </script>
+</body>
+</html>
