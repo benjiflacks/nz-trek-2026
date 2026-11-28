@@ -55,7 +55,40 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,3.2rem);l
 .box{background:var(--paper);border:1px solid var(--line);padding:32px}
 :focus-visible{outline:2px solid var(--fiord);outline-offset:3px}
 
+/* Day list */
+.glance ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.glance a{display:block;height:100%;background:var(--paper);padding:18px 18px 20px;text-decoration:none}
+.glance a:hover{background:var(--fiord-soft)}
+.glance .n{display:block;font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--fiord)}
+.glance .dt{display:block;margin-top:8px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.glance .pl{display:block;margin-top:4px;font-size:.9rem}
+.day{scroll-margin-top:60px}
+.alert{background:var(--fiord);color:#fff;padding:14px 18px;margin:0 0 20px;font-weight:500;font-size:.95rem}
+.glance .tag{display:inline-block;margin-top:10px;background:var(--fiord);color:#fff;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;padding:5px 8px}
+@media (max-width:720px){.glance ol{grid-template-columns:1fr 1fr}}
 /* Tickets */
+.tickets-card form{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:22px;align-items:end}
+.tickets-card label{display:block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.tickets-card input{width:100%;font:400 1rem var(--sans);padding:14px 16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:0}
+.tickets-card input::placeholder{color:rgba(255,255,255,.55)}
+.tickets-card input:focus{outline:2px solid #fff;outline-offset:1px}
+.tickets-card .go-btn{font:500 .72rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;background:#fff;color:var(--fiord);border:0;padding:17px 26px;cursor:pointer;white-space:nowrap}
+.tickets-card .go-btn[disabled]{opacity:.6;cursor:wait}
+.tix-msg{margin:14px 0 0;font-size:.9rem;color:#fff}
+.tix-msg[hidden]{display:none}
+.tix-who{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.tix-who strong{font-family:var(--serif);font-weight:500;font-size:1.7rem}
+.tix-who button{background:none;border:0;padding:0;font:500 .68rem/1.4 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.tix-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tix{background:var(--paper);border:1px solid var(--line);padding:30px}
+.tix h3{font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.1;margin:8px 0 20px}
+.tix dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:0;font-size:.9rem}
+.tix dt{color:var(--muted)}
+.tix dd{margin:0;font-variant-numeric:tabular-nums}
+.tix .note{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.qr{background:#fff;padding:18px;width:240px;max-width:100%;margin:0 0 22px;border:1px solid var(--line)}
+.qr svg{display:block;width:100%;height:auto}
+@media (max-width:720px){.tickets-card form,.tix-grid{grid-template-columns:1fr}.tix{padding:24px}.qr{margin:0 auto 22px}}
 .tickets-card{display:grid;grid-template-columns:1fr;gap:6px;background:var(--fiord);color:#fff;padding:40px;border:0}
 .tickets-card p{margin:0;font-family:var(--serif);font-size:1.6rem;line-height:1.3;max-width:40rem}
 .tickets-card .eyebrow{color:#fff;opacity:.75}
@@ -149,17 +182,59 @@ footer{margin-top:110px;background:var(--fiord);color:#e9efe9}
     <button type="button" role="tab" id="tab-main" aria-controls="view-main" aria-selected="true">Itinerary</button>
     <button type="button" role="tab" id="tab-info" aria-controls="view-info" aria-selected="false">FAQs and info</button>
   </div>
-  <nav class="sub-nav" id="nav-main" aria-label="Sections"><a href="#tickets">Tickets</a><a href="#schedule">Day by day</a><a href="#food">Where to eat</a></nav>
+  <nav class="sub-nav" id="nav-main" aria-label="Sections"><a href="#glance">Ten days</a><a href="#tickets">Tickets</a><a href="#schedule">Day by day</a><a href="#food">Where to eat</a></nav>
   <nav class="sub-nav" id="nav-info" aria-label="Info sections" hidden><a href="#reminders">FAQs</a><a href="#know">Before you go</a><a href="#pack">Packing</a></nav>
 </div></div>
 <div class="wrap">
 <div id="view-main" role="tabpanel" aria-labelledby="tab-main">
 
+<section id="glance" class="glance" aria-labelledby="h-gl">
+  <div class="sec-head"><div class="eyebrow">At a glance</div><h2 id="h-gl">Ten days</h2></div>
+  <ol id="dayList"></ol>
+</section>
+
 <section id="tickets" aria-labelledby="h-tix">
   <div class="sec-head"><div class="eyebrow">Your tickets</div><h2 id="h-tix">Flights and ferry</h2></div>
-  <div class="box tickets-card">
-    <div class="eyebrow">Private ticket page</div>
-    <p>Your flight e-ticket and ferry ticket are on the private ticket page Benji shared in the group chat. Open it and type your name.</p>
+  <div class="box tickets-card" id="tix-lock">
+    <div class="eyebrow">Private to you</div>
+    <p>Type your full name and the trip password to see your flight and ferry tickets.</p>
+    <form id="tixForm" autocomplete="off">
+      <div><label for="tixName">Full name</label><input id="tixName" type="text" placeholder="First and last name" autocapitalize="words" spellcheck="false"></div>
+      <div><label for="tixPw">Trip password</label><input id="tixPw" type="password" placeholder="Password"></div>
+      <button class="go-btn" id="tixBtn" type="submit">Show my tickets</button>
+    </form>
+    <p class="tix-msg" id="tixMsg" role="status" hidden></p>
+  </div>
+  <div id="tix-open" hidden>
+    <div class="tix-who"><strong id="tixWho"></strong><button type="button" id="tixForget">Not you? Forget on this device</button></div>
+    <div class="tix-grid">
+      <div class="tix">
+        <div class="eyebrow">Air New Zealand, Sat 12 Dec</div>
+        <h3>Auckland to Queenstown</h3>
+        <dl>
+          <dt>Name on ticket</dt><dd id="tF"></dd>
+          <dt>Ticket number</dt><dd id="tK"></dd>
+          <dt>Booking reference</dt><dd id="tB"></dd>
+          <dt>Flight</dt><dd>NZ619, Economy, seat and bag</dd>
+          <dt>Departs</dt><dd>11:35am, Auckland domestic</dd>
+          <dt>Arrives</dt><dd>1:30pm, Queenstown</dd>
+          <dt>Bag drop closes</dt><dd>11:05am</dd>
+        </dl>
+        <p class="note">Bring photo ID. The coach leaves the JW Marriott lobby at 9:30am.</p>
+      </div>
+      <div class="tix">
+        <div class="eyebrow">Fullers360 ferry, Fri 11 Dec</div>
+        <h3>Waiheke return</h3>
+        <div class="qr" id="tQ" role="img" aria-label="Your ferry ticket QR code"></div>
+        <dl>
+          <dt>Ticket</dt><dd>Waiheke standard walk-up, adult return</dd>
+          <dt>Ticket number</dt><dd id="tN"></dd>
+          <dt>Order number</dt><dd id="tO"></dd>
+          <dt>Sailings</dt><dd>9:40am out from Auckland, 4:50pm back from Matiatia</dd>
+        </dl>
+        <p class="note">Show the QR code to the crew, with your screen brightness up. Keep it for the trip back.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -249,11 +324,12 @@ footer{margin-top:110px;background:var(--fiord);color:#e9efe9}
 <section id="reminders" aria-labelledby="h-rem">
   <div class="sec-head"><div class="eyebrow">Good to know</div><h2 id="h-rem">Questions, answered</h2></div>
   <div class="box faq">
-    <details><summary>What do I need for the flight on Sat 12 Dec?</summary><p>Photo ID. The coach leaves the JW Marriott lobby at 9:30am, and Air NZ bag drop closes at 11:05am. Your ticket is under My tickets.</p></details>
+    <details><summary>What do I need for the flight on Sat 12 Dec?</summary><p>Photo ID. The coach leaves the JW Marriott lobby at 9:30am, and Air NZ bag drop closes at 11:05am. Your ticket is under Tickets.</p></details>
     <details><summary>Do I book my own flights?</summary><p>Yes, your flight into Auckland (we meet on 10 Dec) and your flight home after the trip. Add both to the Trip Info sheet if you haven't yet.</p></details>
     <details><summary>How do I get to the airport on Sat 19 Dec?</summary><p>Millbrook runs coaches to Queenstown Airport. Say whether you need one on the Trip Info sheet. Check out of Millbrook by 11:00am.</p></details>
     <details><summary>Which meals do I pay for?</summary><p>Everything on 9 and 19 Dec, breakfast on 11 and 12 Dec, and dinner on 11 and 17 Dec. Food picks has ideas for each of these.</p></details>
     <details><summary>Do I need travel insurance?</summary><p>Yes, and it needs to cover the Milford Track.</p></details>
+    <details><summary>What do I bring on the wine day, Fri 11 Dec?</summary><p>Swimwear. The day finishes at the beach after Oneroa Village. Bring your ferry ticket too.</p></details>
     <details><summary>How does the ferry ticket work?</summary><p>It's a return. Show the QR code to the crew on the 9:40am sailing and keep it for the 4:50pm sailing back.</p></details>
     <details><summary>What do I pack for the Milford Track?</summary><p>See the <a href="#pack">Milford Track packing list</a>. The briefing at 2:45pm on 12 Dec goes through it too.</p></details>
     <details><summary>What happens to my big bag during the track?</summary><p>It stays at Peppers Beacon, with free storage from 13 to 17 Dec. Take only what you need on the track.</p></details>
@@ -333,11 +409,11 @@ const DAYS = [
  {d:"Thu 10 Dec",n:"Day 1",t:"Auckland",s:"JW Marriott Auckland, 22-26 Albert St, Auckland 1010",i:[
   ["All day","Arrive and make your own way to JW Marriott Auckland. Check-in from 2:00pm.","22-26 Albert St, Auckland 1010"],
   ["From 6:00pm","Dinner at Benji's house. Come from 6pm.","8 Puna St, Orakei, Auckland 1071"]]},
- {d:"Fri 11 Dec",n:"Day 2",t:"Waiheke",s:"JW Marriott Auckland",i:[
+ {d:"Fri 11 Dec",n:"Day 2",t:"Waiheke",w:"Bring your swimwear today. The wine day finishes at the beach.",s:"JW Marriott Auckland",i:[
   ["Morning","Breakfast, own time: hotel buffet or a coffee spot nearby.","","food-akl-am"],
-  ["9:00am","Be at the ferry, 5 min walk from the hotel. Have your ferry ticket ready.","Auckland Downtown Ferry Terminal, Quay St, piers 11 and 12"],
+  ["9:00am","Be at the ferry, 5 min walk from the hotel. Have your ferry ticket and swimwear ready.","Auckland Downtown Ferry Terminal, Quay St, piers 11 and 12"],
   ["9:40am","Fullers ferry to Waiheke. Boarding closes 20 min before departure (9:20am), so be there by 9:00am."],
-  ["Day","Wine day with Ananda Tours. Two vans meet us off the ferry. Tastings, lunch at Heke, then Oneroa Village and the beach.","Matiatia Ferry Terminal, 1 Oceanview Rd, Waiheke Island"],
+  ["Day","Wine day with Ananda Tours. Two vans meet us off the ferry. Tastings, lunch at Heke, then Oneroa Village and the beach. Bring swimwear.","Matiatia Ferry Terminal, 1 Oceanview Rd, Waiheke Island"],
   ["4:50pm","Fullers ferry back to Auckland (same return ticket). Back about 5:30pm."],
   ["Evening","Free. Dinner on your own. Want to go off piste after? Ponsonby is really fun for bars.","","food-akl-pm"]]},
  {d:"Sat 12 Dec",n:"Day 3",t:"Fly to Queenstown",s:"Peppers Beacon, 34 Lake Esplanade, Queenstown 9300",i:[
@@ -374,7 +450,8 @@ const DAYS = [
 const PH={"1": ["images/auckland.jpg", "Day 1", "Auckland"], "2": ["images/waiheke.jpg", "Day 2", "Waiheke Island"], "3": ["images/queenstown.jpg", "Day 3", "Queenstown"], "4": ["images/track.jpg", "Days 4 to 8", "The Milford Track"], "8": ["images/arrowtown.jpg", "Days 8 to 10", "Arrowtown"]};
 function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function tbc(s){return esc(s).replace(/TBC/g,'<span class="tbc">TBC</span>')}
-document.getElementById('days').innerHTML = DAYS.map((x,i)=>{const p=PH[i+1];return (p?`<figure class="photo" style="background-image:url('${p[0]}')" role="img" aria-label="${esc(p[2])}"><figcaption><small>${esc(p[1])}</small>${esc(p[2])}</figcaption></figure>`:'')+`<div class="day"><div><div class="day-no">${String(i+1).padStart(2,'0')}</div><div class="day-date">${esc(x.d)}</div></div><div><h3>${esc(x.t)}</h3>${x.s?`<p class="sleep">${esc(x.s)}</p>`:'<p class="sleep">Home</p>'}<ul class="items">${x.i.map(it=>`<li><span class="t">${esc(it[0])}</span><span class="d">${tbc(it[1])}${it[2]?`<span class="a">${esc(it[2])}</span>`:''}${it[3]?`<br><a class="go" href="#${it[3]}">${it[3]==='pack'?'Packing list':'Where to eat'}</a>`:''}</span></li>`).join('')}</ul></div></div>`}).join('');
+document.getElementById('days').innerHTML = DAYS.map((x,i)=>{const p=PH[i+1];return (p?`<figure class="photo" style="background-image:url('${p[0]}')" role="img" aria-label="${esc(p[2])}"><figcaption><small>${esc(p[1])}</small>${esc(p[2])}</figcaption></figure>`:'')+`<div class="day" id="day-${i+1}"><div><div class="day-no">${String(i+1).padStart(2,'0')}</div><div class="day-date">${esc(x.d)}</div></div><div><h3>${esc(x.t)}</h3>${x.s?`<p class="sleep">${esc(x.s)}</p>`:'<p class="sleep">Home</p>'}${x.w?`<p class="alert">${esc(x.w)}</p>`:''}<ul class="items">${x.i.map(it=>`<li><span class="t">${esc(it[0])}</span><span class="d">${tbc(it[1])}${it[2]?`<span class="a">${esc(it[2])}</span>`:''}${it[3]?`<br><a class="go" href="#${it[3]}">${it[3]==='pack'?'Packing list':'Where to eat'}</a>`:''}</span></li>`).join('')}</ul></div></div>`}).join('');
+document.getElementById('dayList').innerHTML = DAYS.map((x,i)=>`<li><a href="#day-${i+1}"><span class="n">Day ${i+1}</span><span class="dt">${esc(x.d)}</span><span class="pl">${esc(x.t)}</span>${x.w?'<span class="tag">Bring swimwear</span>':''}</a></li>`).join('');
 
 const $ = id => document.getElementById(id);
 function showView(v){
@@ -393,6 +470,51 @@ document.addEventListener('click', e=>{
   showView(t.closest('#view-info') ? 'info' : 'main');
   t.scrollIntoView({block:'start'});
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k" crossorigin="anonymous"></script>
+<script>
+(function(){
+const TIX={"s":"Wim6LXSe9fiGvle4g5J/wQ==","i":200000,"e":{"0283f0d0ea64d97b4373f0cef94a3293":["zpGjnFZy9JZ5dl+N","dPqn/kqTMpYYApVOJ+xOTBeKhRU2g13kKYzDt7s2RD59e/acA8+T+oHW2ciEvf97qmMl+G9fGaZxQ9WGs1IqBMOgUnblOXRdyzndvYK4NT1XySFal3XrBb7LCvKoKyvTosjcbS6dX/zKUxt/dwM1RSLwhGawc9j6oLb5lFbdVAaNrsJb2mWJP1Fvpo7NN88sXg=="],"04d335a9c4ec1d6a707698f8219f8eb2":["k8okskUo+DjupgP6","C0+hr+c8GD0z6VfBh79W4pMbvCFnqB39sLcqMAjMC9V1L5ymYgx2mNqJWlrSrZ49PiCK30zW8mYpyEmRR2qniipcrIOuwSFOYwaNRoA2KHX6ulMkg4E+pPoPbSUsZsKvWxBORtnvwnWJ3JkmxaIACEuKzngbM6EIzIGKUN1W0RDLolGrLw=="],"05c894a12cb313bec33e0639f09ed3f8":["BAA0gl7Mv2b7+bAv","vPRHOWkIdzLJ7KTdG2i3uA9JVh9RFYBZKwvsY6NReAVCMEM6VR1Cu0LdArsPGR37CY8Z/9w4XwQQoq12PV4i89/b5tolysx0h7GFTU17Z3TY35ZQCLBOXh9w5lcIQevjJAU2NRysm0OI939VdvRGqfvW3rkVcIx8Mzr7BFo="],"14434b359647ca525ffb00d4acd23f8d":["pd8vAj8EfWBhf9Xk","Q7Ky4UH5ZNp6zG9GBdT2IVwQbewshFY8GCP4djdUtIxf0mOLDiOIJB+TH+Qz5J388yw+FesTNfMLGkgFOsRFYsUzA+CEVBSZhKQ8IK/uZKylbX4UCK4dcWdyls9ZePQQ4vroJYiArRSlCKtqnzY+QzjsUm0p7uR/6//4QW6F7eId6pzXAYUA+pIDdw=="],"15b213a40f713e51653cb07c9ddc5ab6":["NpdnrZKqSBo8oIN7","pdRgC/K+LGAI+yHIy6SfHnTe8VKtrLWBvsNL70qmUyrsp5I++GeTS87Wm57VGx5isZXIBG6YpYelWJ1l47/uwaDybghlHdeARJ6Qu0d5aOWZEaWZKMBqWgfBx58U/Ict+mYSmDWcbnLp0RUPYnRVyhWIAAdOZl7/NOE4OAWyKdh+"],"1aa4f37521c339e18fe2a11523d3b53e":["QMMKeSmXD2peXTxB","oXRvPxPV+g6RGdYU541Jr9/rwC9g5RZ+9W3MSZRA8GzT0VyT3IC8SSS3PaQNiuukYez9Kbe4vL2unw1ZGnw4/t5v85j/4v/mfZdbZn9mhPDrRRzZqnw4srhlwnmLWTa8DXmKAKkSUWAKNpcQhN5XVNxIziDsghQ5U/RDTdC2/98="],"1c99a029a1d26cb592f8716ed56d0ae3":["9BTAI90PTDkQ21LU","ixD9Y2pUbpcoNonhU3bupLdRqP7wkuMuFVojM1UtjS4mPmKohhY948Sj9HvCZVMf1wTm8foZRJ0uwsUgBKxvJV0QmyFRW1CZ3kO6tB1BrRvWSnldGHRmyRaIchsFf0UmCJ7XK69bTElLcHk1H6+f/oxAytPqe2lW78VfayK70OIYhq7TvauRIg=="],"1d50b84c601b3fbb90ae0d8ff12cad70":["++RQeMZtTLMgJU8l","ZhPPRXhAnkBYRHAIUiglCa4y1ManiYzkUZZnp3ZAuMrgPsVn9jWYMsLh8C89t3d22k9JBgDprWs1Wof6kpw1dKs8LN55afnMxNjNlwy4eRdmz7YODV98v9Q/Sus5omgmKL+hmyVhgL2eaEONW/1xkFwhkJUyocxm/elDyIRT7JNc22UgDpRw"],"2682e5205f0bd497246c602fb3b4f57e":["nikyGAcFsddRJ9gu","tP7DX8XmXulMp9YVRVW8YoJ2HPDDAv82UKX294JxUPe43fCiEvDoQ7EALJviMLNhFR9Pq9BaudcDQq/AaPWJdgffZLPTf0oc951sXl1aOUSz9REaARp6pqIscexiypt5yHhT5sbl4TZq2s129GAMTtYLh3mKcNgw1zuCAOflo/lK"],"287b889f04b7e3e3093005c39186c292":["Rl0kAD/4DeFOZlyw","tnCjYTEPwTuc4EW/17DvpqMlzyjRg5LC6DxvPwNttQESjxIeO077LnFcWxMA0/e0nUu/R8wlUlDDMz4hTEsgRyuSDESb1eYlN1y0RSD1lRV3Q0SEW0xJ0jBo95FgX57uX5YV3DCYqp9Po3e3ZHPJBOcPYuBYMjIjskCifzdOrYrtypVfxS/CyeyK8/i091U="],"3e4020442216c9f30e79a32b9cacd8c6":["bRvZr2bnoVXOnH/a","ba5w/+Zm8LnPmIsRtI7lVS2HeDSIjMDDyYpbczDzAxbgZ+52vgUpcUOgzB7UEeVcpldYCMQ8LElKKOlNk0QcO8daVBD9UeSTWp6hU16zC6dvdUK3PRQet+uIMs5ijH7vG/fMOqtHPMXuILtuuuQv25MsMQ0jUCy0TvaT5WLbOU3vxCuT8A=="],"3f437f9e0869c2250ae09a70ed99a0bb":["o6UUl+g0vVlE7osC","Adf5YqU7MtbG81C1WzqnJJuKzUUDyEaZZls2O/kQsQ+Kb9GXxlWNusIlceA3JYr4xCi94sKqcVr6UA4S6tvx1lI7diV0NUwn4Kf050H5gROFAMMIuA8bJtIm6eT13Ce3nNGLCTe0iDaHK6/sgpaNPBL/47xsLoTJkI8hqMTsnaGg8w0m"],"4bc172dd19ea2c36ffa4c048da23e61d":["qiebYe2r2xTZVWQv","n3kzEH9sITpit25D5A2TSVV2L5w5j0IFW/lT3Jeq5dedf03IbI6im7l4p9CtJepu0Y9YBjK8C5lKQl8F3g9axAvx18IahngGpD1agzW3cbE8ITTvckdlgPCEVsUCVzPUr22eb0JMdJFyB3hQF2KdfZKkAl7Kt+Upj6WwZYgJQlhGvzM="],"52c3cb73efd4013702ed1c1ada056e6b":["xdzTmlslkDBKXlJ3","0isehZrGgIUNqNktj98kT6wBB5JCmqXjBHTQvsfWiLH5C5dsv35TYGoxPzn2frD42fApQGkKZKV0drklOMQGZ5YJAQicKSnVKhU9EWZU93tmPwSgOToxSSGk4g4jb8Hp51ZM03L3l5TD0iM1zSs0BnYlcQleqfOS30nHWXLjHQpTAc0="],"5a78dceb6949beda6b9f3aff61814bc7":["m3qjRh2v7b8cJUAd","kd2ptSH8hEzzg4V/vK/xC9YPi8jWhKEmEcU/W5v+2+rPtXXUS/uuyOAQRppUqRaOc3PwyNZ2YXZAsR+Xp0OdJRwfRlZPBV/8zFOtORVH7WMXyYre8cGY1uViKDU8MAmBajM+r/l/qSFMjgPjuHf9ee5o2IBicRYaFoSQud+aIg3KZvgUHg=="],"663795cfba7010b3a7ca412ebdc6f529":["8t1BJWBFsJnBNpfm","2oDXUKnFUW/fCEROkxBS8hkKH8zBW1ni+dtMqQ/JeD0KCnQJ+UcCPEMjV0BZW0vAmtqbAPqZwN+UNrKRBoc1dqZn6Vo2zxrPFA4kO58prT35RmcOmHDSVfZCB6d4ki5m+IM7EXAsCXN7Xtsj2oOyEAPm4qImdEX2I1Oj3Dc+YVELqAIPjA=="],"6d9711c0cc966ec6cc598ac0e08f5659":["VpOq5fAzfsy45b5e","KzbL7Fa9rkcbyOPITiCXM14ohgYISMxiHftPYwrobGk8qZ21eQlitoqN2G2ofn2mWlLIRX+a0QPItgqyh7S2uuDYwqqmIBQeI04tmFdwlw8fStTzbqxiJuy2SvVTZKUDDkRxFGEH3T2LXjPwKqkr8yG5BmTCvSbFBgHyI3yvNb+LyqyH+p57gwCAQg=="],"6fcbe992fc50f880d0ffe619db6a7779":["RuMu+tNb+BvN5XgG","z2LJcClJkaYlEqacYkHklfTYzs5904rFivJWZfdMlPO+n1UbmRMPZ05MSicqah4BpKLxEAkNpgJB7/BWHWAWs8WnUpwoSq454qjEiH6Oz9M81jEMHKpobiIqxjBSriXoViYPxjC8jcYnGgGzRv3s7HzP+oihctu1wrqIkasCyEimJ1lY7+bO"],"6fe04dbb84894c8598d9c550b568617e":["PuwPlQ9nTJQdkNLe","2C2tknwMZMCRHDOgGWxN9y4er4nUVAxmPaKZ8IGnjxHV3wvEFaEwmvr5avXp/SspiSdC18vN+r7BiAuSv0T9rP8jMLqOVDd+J4LB5PpLOnFRcUoXPQCSGjgAX1gF524bSMczu0/HTIqnGNMIMek2EaMWI3hxZVR8Z6EWqzEJmg=="],"70530beebb7a448be87486375aca7c30":["HkyyjBQHvsVoXHFW","6DcwhaXyhQw392aEhGjXBgSYZPph2rapN/t2YWnYPJgLdBVmBj5fkRos0WSq2bP5DfRUSTx+1XxYRd/SsH33MO7KkKNT9f3AQsJVZ7ijUSK5lWsCgf7InNBhUSB+Msi5MKBYL9YNOTd/BgIUO3BtQeVsO7XbbZFkMcMViigOeXijzg8tIQ=="],"75c65eab81c70538369f065de4b2943a":["rO7kCIhGhEzYDuzX","p7Jy2KllZS+t0Kg04P5OCEFZDGyZB3hRfODbRvG83rypfIxqvi+8zFqxL2qP+DKlgrA11rufoInsxC0NmDu2aJOmQ3jcGhjBSYYITp1yHQv5MdOiDw5BZ+fvc8fWLtcL0WqbraM32OVDo4ltSn83YGX0m/Zri49MFMVZPczvgKyWWc9ATFAa"],"76bf583ee43e28a9d0714b272fc827e1":["RjZfcphfF8fV3ANZ","f9smTbs4A3Wq9xR0TZCr1gRGx6i78Hys/GuSnbBfh1wkzMTCxmfzpruZD4qoqXJu9mBFbULcQy/maNo7qmzzavlFsvrwbhZ+wScCACNG35w5qM307YpqoojoBoWIP13VQPSS1ruptSn2AJjLyc4Ol+dDxYBwbRaKWQYqKMA64NwOnL6rceXgKsgHROHn"],"79fe38ef9ce0227b0a00aa44d89cad8b":["FhZi1n0gp47Z809f","6Je8KxA4ACN1RobFrznoDAGCK4gKiXSBg+bg/OERRRIzg/M4kxsuBNI5nysHkjjvs5JXs1yY8OtT8ymRfCFoHx6Nby9EXig8JPvuG1rOVhdXSP4YYrygdtDCH/7OHJ2RENAB5pLj9/aYMCgVYK/TAl7fxakVO1NcMH6DvTkxaCnH"],"82f08cc62594cb4d07b4ba282cd64372":["ifxS1vG8G1vzY1X6","msACKoXqYXUjECjZ5XI/pL4Y4N4/E1syjtO8rMByuMqlRsvevENhwEvfI16W3F1c2ExHsOdwJdFaOgH7ryZp9CyWkG5Sucu7bOwJ0ZUtvpu08NL1JwU1E+M94OewYsgjPooT6TDu9hP+YzS2q5xeDkeIU0zBrZRNgV9T4Fk="],"91a22ff301983688fa18be69fe1fee0c":["nsz/g19Zi6zyGlKK","o7IFUsnq4APbchGC2jM6p9CRvnUIxw1DChz11q/9/tI6S0xVl4XHvJY21xYWnpYIEvAjD8lORHwGPTaXn7982pJjUBFZYUJ+/nfjTt8t+bqOeNZ17RGzzXGOrHS90ls6FYjNLC5FvhaJfztkskra1wWElpz5CXj6ad7b0F1DgVGIhF1U"],"944664a0f29fd74b7e449c0579201f65":["CwTbJ6CW30s+0gJf","J6qaghGKl/yPbDIu2ac30PPswZTgWz4iYZw0kGMcOBuaSjphb0Bcqsw2Ccb3ktQ1wCgHo/kX/My79WLQCPtD1Q1nS52qyng4akA1mTmXfgVxYA/2h4ZN3XJBL+/XtrY/qlwn2SFPmPLvvPymTyJ8wcnEILBn3MBcPFn81WpUFvCJEr0="],"9e750a1f15e9af09b3300c9e5d9d5a16":["8GLprJmJNJSoqfgM","OY1QneDGnWbLjRfqC5O5mn1SBstsnlafWH6LxSp79LTodT0b5tWrdcozUhoRCtSBwHVCKSmGcFZx6/0PTHMyOX6vKabpocC8RRcgs6NrwWBmYloaH6of/JH2C0D2SvAFDioVYjCy2NN3+qOgirKv299/DTCynJPPnQAxHsQHFaA1CsLj+GJ4"],"a07e39ccb4ef01d8bba6c4b1ae30970e":["sjjkdfPnLMSC9Jez","PIk6KXUoO2ZlNwbSaUoCxMM3DWkLrzXOf0zlh47DXgJd28cs1S4xMm4dffKxwzwNdIiyR/ctV5xteCRXSKH/6DBL6vcfwiX6of1Qm+fhVvZeIySX7LuSU0P+mhhL1pySTBhqcYVlRiiLoEwBRK2aTYur5jOXR2+/MrCFIo6h1cAJ5nIqrns="],"a86ac2402f89a3106d6a55a5c5741158":["hCUa1Eab7GuL6cjP","sua1E/DBSMZE75GOzOCjva0/h7WPKnC4DRQ4DLMWywVPfolE1i0gQ8ILGJotVbhi59AqeH7XGl1ZD/j6rSK7lcnV1Xn1wDJ4dKwA5mV+gWdRbY/O35/czoIAmvc/5lwHXFiow7IThdqwss//Hd++KXschlDTn+GwQWUc4BxKGlTqMV0LGjxPeSo="],"aba89ba9f3e2814cf462d0b5716a9afa":["f4IdQGEi0Shh7878","AbEZYZ5jxbUCH6+IKLOL6XYZMNlHMtCnyLdFFqq4vob+o8jCEZWi8Pe+bQM/NhyOG/bHZgXi7v9lvjpKGCVwYS120wJ0jklalX+v4LBBlhMsbZ5kh8pb+yRzNDCZMIV3oX8cRFuiNovTOrhI8DYDtOTh2VIF2qSscUCvFBA9RewlFqLLRQI="],"af1b209b46c417bd917f2ff45a198fb9":["U8bMM0DA8ipXFRDo","t0ITjYLC4gMlhfJFmlfj2Ik+6zh5YsSPDNthUrGQkpvnNgPhXqYUJwa5W/tx64nVBTgPJN0J9QcGow8SguZ8XBigDrMFqvHQCO4dIsHvf2QPV39wxJvGTgxqZ1wHx6hTxc2/vfcrpLqhTxtbDBs4fJLhYn35BJtodkFDsM1RZveY"],"b1e59bd705d43dc4128c01d27f09296e":["79YNYEH9ciSq6cPa","BYtawzZ2hXDpI9JGH0dasDHiRV7r4MTeTcFSsx4muCq4EsMO/PwWQiTKdLLmabC3D2M4xgXXSB2dJ2HM5xyFh4SZIIJWfQ+dtmkcrVOgCh4/8C3sUbV820HRswqUiFov040s16xKkX2p57AYz76comosKNkevwdoDMXfFhacuIsB/Hh7iGFf+Pyuyg=="],"b51e856e1a228a5ee1b4f567bc667d61":["jnsgPmrHepyq7ksN","J1EUea1jUklu83QjoIbAuJDbDPR4MYzH0uxL6XxYQF+IZax/TL+Q+VuCCjdyaYwiHqPimBYQ9wX6SLnHeh2effpByBXLIoxA1AkUFcmCSeva9vYVXVyfOaL3ixQWNpk5x1QIuYNqbbzL7dGfwruYFkuCOusFQRlSMv4kvzMJ88C1nqY="],"c536d5e860a06b3ec91a9506565f22a7":["z3aCSS4Dfyg6p4Xf","5QnsIziDle+6FzuxQjgTRF+jOQuGmXQIfqkg2ujUEj45J+3sAw9ZHw1EJvpp0hK1zuEA6U7eAhQOToql1q3V/nkkleSEzcZTe/A1Yy6Xqj5rxI1xKsvpgS9NXEhobESTunAuqXS+xVTTv8maz36lEMhZ3+Zr6Mc/e/1KO0tABe+TtTJNNg=="],"c6ff8c4b40034795601267be8392e5e5":["+ksA43VDiS33So0l","EQLDkgazz1mHwRLcBBglpIDJdM1FStXyiw27eL8LYYQIWPyrUBGuzF7txwPS5/wLEm7CHDq8GlJFvqUq5TzL+fEUkWZI7VvBZ/Khji5aKuCdnETJoiclFj4cPzdO2trSWpavcIkd3O2j4uQ+Px5O4JfiLLPr0tCsl8heMR9FmzxZJ1A="],"c8772b46834034fc590a862de5732c20":["sC6YzuDfU6Ae18jP","ecKhHZo7tybwoVhRw+yhOoMlrzxSA6fQTPbgUBPKRfoH6PLvKuCc/iw7jR6cVQLabg8MrpCRQCFy9CkdfkxUgFgxdegfDlYtAhbSHbY6qFzUgmve1AZ7w0kXgW1NaRRzB4Tja6sGB0fuJmbJbcUXMg7LldpsF18kazi0ECHIIL0QQUz1NMMd"],"caa15e0e34b8ab57b7c8a47c6b901c5d":["2cBuRoxXjgweon8A","C9dQ3YC67wS/gaVisKjNAU7rYzxrEmjzWy7rfPC4d14UFkGeNZo7kZcfW1A7tEkUZY7G57oVT0BZJTj5M7i9Xq/bQZ40Yn1RePQqIDMhddYatkBWDwuXSpU6cHyQeGzU8kBhkW1FA0W6z+CHM8EWEuxqpymjxnxqPJXVzHPTXGuM"],"cf698b345b3ba9b59b6c6c511a6618a5":["RdwD48ywjA2jUEU6","ZBkackPhLuZ6BcKvUIXfW6SLygDb6yh4uD7hVeN7KPSnGB5KV6JRDXWehKbVcykGUl3S5FnpunaL9lHsCD++dfzePwbye82Z19i9wU7HklAn3WKgSxBx+Y5PD+RQ1pPoGsFMiXoBpDWgzHWhEDat4KrGdX52moihYmdtEXK08YXaSSk="],"cfd59012d7d966b079984765e628242a":["2LybXzzmnT1iryn+","5aKQm4LFkDdJhDglN9PVYqkwNRvG9v70maxDNXWuji++hIrWB+CQvTCPmSJR7t7D3bobxmAJdnOZkBpRabuGucOjiZKeUDVdKooEvEkEgoW8GqgeeHBfAL02U87lflh5czTIk84ck5crGh6cDU//em326ALTZlDINzN35NNjOEc="],"d060c7950c5d404a544d13f43e2749d2":["aIZhnzaPNVVQ/R4f","OKad1QY6wUJNsXD8+u8v+meS+U00ncdnkdRYJPQeTOcNaoTvQ2kIePV6TjdTLUVfM7XG9mHx94/NgJ6qq+B6BnjiheZ7FeDh2UpLUWwurjcosih0TTWkhUVqvOAswn42oLJpUxAsZmIO2gkIZVh2275orCoPH60ckVWnmWgk94GW"],"d9c5d082892d3e6b41b16c8ada5142bd":["R/odMoHTOqEBtw1Y","wze8fL7BFvL0vz/l66aq0kR40ujlDndRR2CKKYmRceA/6ajN44ni9miWAQ9fAHwasmmKSjSsTYjuXErdL72/No5VGU3W5pjee79mhg0/6LBoPR4O7j3iXNeDD/inmsc1fBuX7aL7w3iAKYb2FMLHuaQWlR84aoYt4u7JdnL1xlE="],"da97dd8c4414b978972ba1b195f42df5":["O1RObmimpNldeHEz","I7WssreN6/v43NWJsXHS72wsw2u4yZe3WofOayGlJe57XV+wYDy5wR/6xc1SenQBuL73/e5a9eZ7xHvLgomkyat1k+DPjm/8x5K6Jg83RLxvUprpzSytK1j4RxArS1Oq0mvnAvOdBCW5RwcXsiR4PZz/eLQDAo7kBPg1VcybI1d9nHJz2AW/4g=="],"e2e057e2e85095e067b7be799c272368":["HVJL56eDwrzc/Gv2","zsnshALLUhncrr9eyfBnMl1rLlPgHf7671UZz8Wp7J4YPuA5Xfmkh4YLAxKS7J4wKChv0BiW2CC4VQwID1r+4CwD0eecLr5x+qxRsHlnzP4hnVsNGYvKoGPi+by855c99BPQGwaxzW5betStYZKelLZn0eQfUoLQmEFpWWbd83I="],"e76a9f61bd086cc61a2b75c6929a67db":["8udImUCycBek8jRJ","LJmcFLqx0pRvTf8NAOCsxDbh4oMrzNA2NAYXDM9lag6+uhHwQ/kKBAhiuoBOo0ER1dtWEYiHh+V/2cMRPCpWD72UPfqDB4amFACE3/DcO1vS1z64GXAPJZz2aZQ+c1mTDDkdp/lCgwfIogCq+6Gx2Chv2CAyue8KyElFSZ7f+grRozt83GKn"],"ebbaaecf42ca62e79d345b1706fec13d":["zIWzuqBnVXJFLMsL","y7+gv9LHt9i0RLkS0MCLI7Y2fhCdfbNftUoTMNYpxWG2F0QnO3FqzBAeJByhOruNSBz2In3C90E9CH7fN3Tygoj5UvDJ5Plyar7BsnLQ1qr5mulYvYwZx0oHV8DOfYJ2jn9xUO7c1DY0rwtlHgbFCujGLjz7zcO7VTl+/+75DosXm3vmBP1bdRP3+Q=="],"ef41f62b0d5985cbd1d4c64f77b3d20b":["okRAkxcPIeuv33au","qg0CIFDRWKND+nbVukRwIqGVnKNObFTg2N5Yq4jbj20RhyXdsaa8db7IH6tZzv4gb6a3U1sXFyJnVPmvn9V+hlQ2Xxh6nTLHWUMnHnw7LEVP6ZBDffAr70c2UqgDzG7ed+/10w41xZh1kyxYphbdxsq5q3tZ8Ts23f4HuUpcqyUz"],"f21e2526e6930427e5d18d127af525bb":["1nqsdEYAfpEOyfoT","weR3k6MOKLvU0Tuv6ukZFiL1ZDdurJ1lQcjpL8Ui7jAW3zlD4Z8dpiSlTGQhn8jBwaGU+s48s2xPrAV9mjzXTZgtmXJz6Jnu4aDEYbJJVMcCsecst5C9vhOEi+UF8jQQHFUYgyOdISqax9p8H24qMneRkWatIwjjnApBSj7qmGETEeTB5gGtSKA="]}};
+const g=id=>document.getElementById(id);
+const nm=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z ]/g,'').replace(/\s+/g,' ').trim();
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+async function unlock(name,pw){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(nm(name)+'|'+pw.trim().toLowerCase()),'PBKDF2',false,['deriveBits']);
+  const bits=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:ub(TIX.s),iterations:TIX.i},base,384));
+  const e=TIX.e[hex(bits.slice(32,48))]; if(!e) return null;
+  const key=await crypto.subtle.importKey('raw',bits.slice(0,32),'AES-GCM',false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(e[0])},key,ub(e[1]));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function qrSvg(t){
+  if(typeof qrcode!=='function') return '<p>The QR code did not load. Refresh the page with a connection.</p>';
+  const q=qrcode(0,'M'); q.addData(t); q.make(); const n=q.getModuleCount(); let d='';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++) if(q.isDark(r,c)) d+='M'+c+' '+r+'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" shape-rendering="crispEdges"><path d="'+d+'" fill="#000"/></svg>';
+}
+function show(p){
+  g('tixWho').textContent='Tickets for '+p.n;
+  g('tF').textContent=p.t.toUpperCase(); g('tK').textContent=p.tk; g('tB').textContent=p.br;
+  g('tN').textContent=p.fb; g('tO').textContent=p.on; g('tQ').innerHTML=qrSvg(p.fb);
+  g('tix-lock').hidden=true; g('tix-open').hidden=false;
+}
+g('tixForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const m=g('tixMsg'), b=g('tixBtn');
+  if(!nm(g('tixName').value)||!g('tixPw').value.trim()){m.textContent='Type your full name and the trip password.';m.hidden=false;return;}
+  b.disabled=true; m.textContent='Checking...'; m.hidden=false;
+  let p=null; try{p=await unlock(g('tixName').value,g('tixPw').value);}catch(_){}
+  b.disabled=false;
+  if(!p){m.textContent="That name and password don't match. Use your full first and last name, and the password Benji shared.";return;}
+  m.hidden=true; g('tixPw').value=''; try{localStorage.setItem('nztrek-tix',JSON.stringify(p));}catch(_){}
+  show(p);
+});
+g('tixForget').addEventListener('click',()=>{
+  try{localStorage.removeItem('nztrek-tix');}catch(_){}
+  g('tix-open').hidden=true; g('tix-lock').hidden=false; g('tQ').innerHTML=''; g('tixName').value=''; g('tixName').focus();
+});
+window.addEventListener('load',()=>{try{const s=localStorage.getItem('nztrek-tix'); if(s) show(JSON.parse(s));}catch(_){}});
+})();
 </script>
 </body>
 </html>
